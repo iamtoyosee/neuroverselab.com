@@ -1,0 +1,48 @@
+/* Moving row of community logos. The list is shown twice and slides by half,
+   so the loop has no visible jump. */
+.community-row {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.community-track {
+  display: flex;
+  width: max-content;
+  animation: community-slide 54s linear infinite;
+}
+.community-row:hover .community-track,
+.community-track.is-paused {
+  animation-play-state: paused;
+}
+@keyframes community-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.community-arrows {
+  display: none;
+}
+
+/* Respect people who turn off animations: the row stays still until they
+   swipe it or use the arrows, which replace the pause button */
+@media (prefers-reduced-motion: reduce) {
+  .community-row {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 94%, transparent);
+    mask-image: linear-gradient(to right, #000 94%, transparent);
+  }
+  .community-row::-webkit-scrollbar {
+    display: none;
+  }
+  .community-track {
+    animation: none;
+  }
+  .community-track ul + ul,
+  .community-pause {
+    display: none;
+  }
+  .community-arrows {
+    display: flex;
+  }
+}

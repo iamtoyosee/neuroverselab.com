@@ -26,6 +26,7 @@ import { AiOutlineArrowLeft, AiOutlineArrowRight } from "react-icons/ai";
 import { useNavigate } from "react-router-dom";
 import SectionHeader from "../SectionHeader/SectionHeader";
 import Reveal from "../Reveal/Reveal";
+import JobCarousel from "../JobCarousel/JobCarousel";
 import './exp.css'; // Assuming you save the custom styles in this file
 
 const images = [
@@ -55,8 +56,11 @@ const ExperienceGallery = () => {
   return (
     <section className="bg-cream">
       <div className="max-w-[1240px] mx-auto px-6 py-24">
+        <JobCarousel />
+
+        {/* Photos */}
         <Reveal className="flex flex-wrap items-end justify-between gap-6 mb-10">
-          <SectionHeader eyebrow="EXPERIENCE" title="Moments that shaped me" />
+          <SectionHeader eyebrow="PHOTOS" title="Moments that shaped me" />
           {/* Custom navigation buttons */}
           <div className="flex gap-2.5">
             <button
