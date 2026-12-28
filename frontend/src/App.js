@@ -6,6 +6,7 @@ import SectionHeader from "./Components/SectionHeader/SectionHeader";
 import Reveal from "./Components/Reveal/Reveal";
 import ProjectCard from "./Components/ProjectCard/ProjectCard";
 import ExperienceGallery from "./Components/ExpCarousel/experience";
+import Community from "./Components/Community/Community";
 import Cert from "./Components/CertPage/cert";
 import Footer from "./Components/Footer/Footer";
 import projects from "./data/projects";
@@ -93,6 +94,9 @@ function App() {
 
       {/* Experience photo carousel */}
       <ExperienceGallery />
+
+      {/* Community logos */}
+      <Community />
 
       {/* Blog section   */}
       {/* TODO(blog): hidden until blog data is restored
