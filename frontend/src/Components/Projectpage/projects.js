@@ -144,9 +144,9 @@ const Project = () => {
       <Navbar />
 
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-32 lg:pt-40 pb-20 lg:pb-28">
-        <header className="px-2 sm:px-0 mb-12 lg:mb-16">
-          <h1 className="font-display font-semibold text-[clamp(48px,8.4vw,120px)] leading-[0.98] tracking-[-0.04em]">
-            Projects
+        <header className="px-2 sm:px-0 mb-8 lg:mb-10">
+          <h1 className="font-display font-semibold text-[clamp(34px,4.4vw,56px)] leading-[1.1] tracking-[-0.02em]">
+            tHiNgs I'vE bUiLt <span aria-hidden="true">🤖</span>
           </h1>
         </header>
 

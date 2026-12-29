@@ -129,7 +129,11 @@ function App() {
           <Reveal>
             <SectionHeader
               eyebrow="PROJECTS"
-              title="Creativity at its peak"
+              title={
+                <>
+                  tHiNgs I'vE bUiLt <span aria-hidden="true">🤖</span>
+                </>
+              }
               className="mb-12"
             />
           </Reveal>
