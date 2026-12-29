@@ -1,11 +1,78 @@
-import React from "react";
+import React, { useEffect } from "react";
+import { FaGithub, FaLinkedinIn, FaXTwitter, FaYoutube } from "react-icons/fa6";
 import Navbar from "../Navbar/navabar";
-import Me from "../../../src/assets/aminat.jpg";
-import { useEffect } from "react";
-import FaYoutube from "../../assets/Youtube.png";
-import FaLinkedIn from "../../assets/linkedin.png";
-import FaTwitter from "../../assets/twitter.webp";
-import FaGithub from "../../assets/github.png";
+import Footer from "../Footer/Footer";
+import Reveal from "../Reveal/Reveal";
+import Me from "../../assets/about-sofa.jpg";
+import chapters from "../../data/about";
+
+const links = [
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/aminat-usman-5169b6173/", Icon: FaLinkedinIn },
+  { name: "GitHub", href: "https://github.com/iamtoyosee", Icon: FaGithub },
+  { name: "YouTube", href: "https://www.youtube.com/@user-rr1vx4vc8s", Icon: FaYoutube },
+  { name: "X", href: "https://x.com/BTG1011", Icon: FaXTwitter },
+];
+
+// A verb in the headline that jumps to its part of the page
+const VerbLink = ({ to, children }) => (
+  <a
+    href={`#${to}`}
+    onClick={(e) => {
+      e.preventDefault();
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document
+        .getElementById(to)
+        .scrollIntoView({ behavior: still ? "auto" : "smooth" });
+    }}
+    className="text-accent underline decoration-[0.06em] underline-offset-[0.12em] decoration-accent-light transition hover:decoration-accent"
+  >
+    {children}
+  </a>
+);
+
+const Chapter = ({ chapter, flip }) => {
+  const { id, verb, photo, caption, position, paragraphs, dark } = chapter;
+
+  return (
+    <section
+      id={id}
+      className={`scroll-mt-16 ${dark ? "bg-[#2E1065] text-white" : "bg-cream"}`}
+    >
+      <div className="max-w-[1240px] mx-auto px-6 py-20 lg:py-28 grid gap-10 lg:gap-20 lg:grid-cols-2 items-center">
+        <Reveal className={flip ? "lg:order-2" : ""}>
+          <figure className="m-0">
+            <img
+              src={photo}
+              alt={caption}
+              loading="lazy"
+              style={{ objectPosition: position }}
+              className="w-full aspect-[5/4] lg:aspect-[4/5] lg:max-h-[620px] object-cover rounded-3xl"
+            />
+            <figcaption
+              className={`mt-3.5 text-base ${dark ? "text-accent-light" : "text-zinc-600"}`}
+            >
+              {caption}
+            </figcaption>
+          </figure>
+        </Reveal>
+        <Reveal delay={100}>
+          <h2 className="font-display font-semibold text-[clamp(64px,10vw,144px)] leading-[0.95] tracking-[-0.04em] mb-8">
+            {verb}
+          </h2>
+          <div
+            className={`flex flex-col gap-5 text-[19px] leading-[1.7] max-w-[56ch] ${
+              dark ? "text-violet-100" : "text-zinc-700"
+            }`}
+          >
+            {paragraphs.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+};
 
 const About = () => {
   useEffect(() => {
@@ -13,96 +80,58 @@ const About = () => {
   }, []);
 
   return (
-    <div>
+    <div className="font-body text-zinc-900 bg-white">
       <Navbar />
 
-      <div className=" ">
-        {/* section 2  */}
-        <div className="bg-gray-200  ">
-          <div className=" duration-700 max-w-[90%]  2xl:max-w-[70%] mx-auto lg:grid lg:grid-cols-2 py-20">
-            <div className="lg:max-w-[90%] pt-10 lg:pt-32">
-              <h1 className=" font-smalltech font-bold text-left  text-[55px] lg:text-[100px]  lg:py-4">
-                {/* Toyosi Usman is a security +<br></br>software engineer. */}
-                So who am I ?
-              </h1>
-
-              <div className="my-10 flex   lg:hidden">
-                <img src={Me} className="max-h-[350px] lg:max-h-[700px] w-full object-cover object-top"  />
-              </div>
-              <h1 className=" text-left font-smalltech text-[18px] leading-10 md:text-[22px] pb-6">
-                <p>
-                  I am that Black Techie, a title that signifies my immense
-                  passion for technology. I am a highly determined and dedicated
-                  individual and my primary drive is growth. My expertise
-                  encompasses penetration testing,vulnerability management,
-                  security development, threat modeling, and secure coding, all
-                  driven by a commitment to continuous learning and professional
-                  excellence.
-                </p>
-
-                <p>{""}</p>
-
-                {/* <p>
-                  
-                With over three years of experience in Application Security Engineering, I possess a strong track record of building reliable and secure applications. I develop secure applications by thinking like an attacker and building like a defender. With multiple cybersecurity certifications, I bring deep technical expertise to the table.
-                I am an advocate for synergy, a co-creator in projects that redefine norms. Together, we possess the power to shape the future of technology. Let's Connect and Ignite Transformation ✨🚀
-                </p> */}
-
-                <div className="grid grid-cols-2 md:grid-cols-4 mt-4">
-                  <div className="flex items-center cursor-pointer">
-                    <img src={FaYoutube} className=" w-8 h-6 " />
-                    <a
-                      href="https://www.youtube.com/@user-rr1vx4vc8s"
-                      className="mx-1 md:mx-3 underline underline-offset-2 unde text-gray-600 align-text-top"
-                    >
-                      Youtube
-                    </a>
-                  </div>
-                  <div className="flex items-center cursor-pointer">
-                    <img src={FaLinkedIn} className="w-8 h-8" />
-                    <a
-                      href="https://www.linkedin.com/in/aminat-usman-5169b6173/"
-                      className="mx-1 md:mx-3 underline underline-offset-2 unde text-gray-600 "
-                    >
-                      LinkedIn
-                    </a>
-                  </div>
-                  <div className="flex items-center cursor-pointer">
-                    <img src={FaGithub} className="w-8 h-8" />
-                    <a
-                      href="https://github.com/iamtoyosee"
-                      className="mx-1 md:mx-3 underline underline-offset-2 unde text-gray-600 "
-                    >
-                      Github
-                    </a>
-                  </div>
-                  <div className="flex items-center cursor-pointer">
-                    <img src={FaTwitter} className="w-10 h-10" />
-                    <a
-                      href="https://x.com/BTG1011"
-                      className="mx-1 md:mx-2 underline underline-offset-2 unde text-gray-600 "
-                    >
-                      Twitter
-                    </a>
-                  </div>
-                  {/* <img src={FaGithub} className="w-8"/>
-                <img src={FaTwitter} className="w-8"/> */}
-                </div>
-              </h1>
-              <div className=" grid grid-cols-2 gap-5 lg:gap-20 my-6 max-w-[100%]">
-                <button className="font-smalltech lg:text-[20px] text-white  py-2 lg:py-4 border  hover:border-2 bg-black duration-300 ease-in  ">
-                  <a href="mailto:blacktechiegirl@gmail.com?subject=Contact%20Request">
-                    Contact Me
-                  </a>
-                </button>
-              </div>
-            </div>
-            <div className="my-20 flex justify-end  hidden lg:flex">
-              <img src={Me} className="max-h-[700px]" />
-            </div>
+      {/* Opening */}
+      <section className="max-w-[1240px] mx-auto px-6 pt-32 pb-20 lg:pt-40 lg:pb-28 grid gap-12 lg:gap-16 lg:grid-cols-[1.35fr_1fr] items-center">
+        <div>
+          <p className="text-[21px] font-medium text-zinc-600 mb-5">
+            So who am I?
+          </p>
+          <h1 className="font-display font-semibold text-[clamp(44px,6.2vw,88px)] leading-[1.04] tracking-[-0.03em]">
+            I <VerbLink to="break">break</VerbLink>,{" "}
+            <VerbLink to="build">build</VerbLink> and{" "}
+            <VerbLink to="teach">teach</VerbLink> things.
+          </h1>
+          <p className="mt-8 text-[19px] leading-[1.7] text-zinc-700 max-w-[52ch]">
+            I'm Aminat, a security engineer and computer science student at the
+            University of North Texas.
+          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-2 sm:gap-3">
+            <a
+              href="mailto:blacktechiegirl@gmail.com?subject=Contact%20Request"
+              className="inline-flex items-center min-h-[48px] px-5 sm:px-7 rounded-full bg-black text-white font-semibold text-base transition hover:bg-accent"
+            >
+              Contact Me
+            </a>
+            {links.map(({ name, href, Icon }) => (
+              <a
+                key={name}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={name}
+                title={name}
+                className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-zinc-300 flex items-center justify-center transition hover:border-zinc-900"
+              >
+                <Icon size={19} aria-hidden="true" />
+              </a>
+            ))}
           </div>
         </div>
-      </div>
+        <img
+          src={Me}
+          alt="Aminat Usman"
+          className="w-full max-h-[680px] aspect-[4/5] object-cover rounded-3xl"
+        />
+      </section>
+
+      {chapters.map((chapter, i) => (
+        <Chapter key={chapter.id} chapter={chapter} flip={i % 2 === 1} />
+      ))}
+
+      <Footer />
     </div>
   );
 };
