@@ -7,6 +7,8 @@ import "swiper/css/pagination";
 import Netflix25 from "../../assets/netflix-25.jpg";
 import NetflixInterns from "../../assets/netflix-interns.jpg";
 import UntMural from "../../assets/unt-mural.jpg";
+import ToyotaTeam from "../../assets/toyota-team.jpg";
+import ReinforceSpeaker from "../../assets/reinforce-speaker.jpg";
 import Exp1 from "../../assets/googleio.jpeg";
 import Exp2 from "../../assets/reinvent.PNG";
 import Exp3 from "../../assets/exp1.jpeg";
@@ -38,6 +40,8 @@ const images = [
   { src: Netflix25, caption: "Netflix 2026" },
   { src: NetflixInterns, caption: "Netflix interns 2026", wide: true },
   { src: UntMural, caption: "University of North Texas", wide: true },
+  { src: ToyotaTeam, caption: "Toyota Insurance team", wide: true },
+  { src: ReinforceSpeaker, caption: "Speaker, AWS re:Inforce recap 2025", wide: true },
   { src: Exp4, alt: "Black Hat USA 2024", caption: "Black Hat USA 2024" },
   { src: Exp5, alt: "Defcon Uncancelled 2024", caption: "Defcon Engage 2024" },
   { src: Exp1, alt: "Google I/O 2024", caption: "Google I/O 2024 Shoreline CA" },
