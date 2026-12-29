@@ -23,7 +23,7 @@ const chapters = [
     position: "center 78%",
     dark: true,
     paragraphs: [
-      "Finding the hole is only half the job. At Esentry I helped a startup team design, build and ship a compliance platform from scratch. At Netflix I led the launch of a security tool that AI coding agents use to catch vulnerabilities before code reaches review.",
+      "Finding the hole is only half the job. At Esentry I helped a startup team design, build and ship a compliance platform from scratch. At Toyota I built security scanning into developers' workflows, so vulnerabilities in the company's own code could be found and fixed. At Netflix I led the launch of a security tool that AI coding agents use to catch vulnerabilities before code reaches review.",
       "And because I like to know what's inside the box, I built a language model from scratch.",
     ],
   },
