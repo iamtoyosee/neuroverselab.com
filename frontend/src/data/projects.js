@@ -10,7 +10,14 @@
 //   url       – where "View Project" goes (live demo, or the repo if there isn't one)
 //   github    – where "View on Github" goes
 //   cover can be null: the card shows a purple title panel instead
-//   tool      – true puts it with the command-line tools on /projects
+//
+//   The /projects page also uses:
+//   name      – short name
+//   category  – which filter it belongs to
+//   type      – what it is: "Browser app", "Command line"...
+//   wash      – background color behind the screenshot
+//   pitch     – one or two sentences for the card
+//   urlLabel  – text of the link to the live version, if there is one
 //
 //   The breakdown page (/projects/<slug>) explains the project in plain words:
 //   oneLiner  – the whole idea in one sentence
@@ -38,6 +45,13 @@ const projects = [
     cover: dendrite,
     url: "https://pentest.neuroverselab.com",
     github: "https://github.com/iamtoyosee/Agentic-Pentest",
+    name: "Dendrite",
+    category: "AI safety",
+    type: "Dashboard",
+    wash: "#d9cee5",
+    pitch:
+      "How should a security team review an AI agent's decisions? A place to trace actions, boundaries and evidence.",
+    urlLabel: "Open dashboard",
     oneLiner:
       "A team of AI agents that tests a company's systems the way a real attacker would, safely, and only reports the problems it can prove.",
     problem:
@@ -71,6 +85,13 @@ const projects = [
     cover: validateFindings,
     url: "https://agentic-validation-view.onrender.com",
     github: "https://github.com/iamtoyosee/Validate-Security-Findings",
+    name: "Validate Security Findings",
+    category: "Security",
+    type: "Live demo",
+    wash: "#f6dac5",
+    pitch:
+      "A way to group duplicate scanner alerts and trace which code paths can actually reach a flagged function.",
+    urlLabel: "Open demo",
     oneLiner:
       "It takes a long, noisy list of security warnings and narrows it down to the few that actually matter.",
     problem:
@@ -98,8 +119,17 @@ const projects = [
     summary:
       "Who did this: a person, or their AI agent? TrailAnalyzer reads AWS CloudTrail, works out who was really behind each API call, flags where accountability breaks, and suggests IAM fixes.",
     cover: trailAnalyzer,
-    url: "https://iamtoyosee.github.io/TrailAnalyzer/",
+    // The live version, https://iamtoyosee.github.io/TrailAnalyzer/, isn't
+    // being published by GitHub Pages. Put it back here once it opens.
+    url: "https://github.com/iamtoyosee/TrailAnalyzer",
     github: "https://github.com/iamtoyosee/TrailAnalyzer",
+    name: "TrailAnalyzer",
+    category: "AI safety",
+    type: "Report viewer",
+    wash: "#d8c5ee",
+    pitch:
+      "An AWS activity report that asks who acted, which identity they used and where the evidence runs out.",
+    urlLabel: "Sample report",
     oneLiner:
       "When something changes in an AWS account, it tells you whether a person did it or an AI agent working for them.",
     problem:
@@ -133,6 +163,12 @@ const projects = [
     cover: piiDetector,
     url: "https://github.com/iamtoyosee/PII-Detector",
     github: "https://github.com/iamtoyosee/PII-Detector",
+    name: "PII Detector",
+    category: "Privacy",
+    type: "Browser app",
+    wash: "#c6dfda",
+    pitch:
+      "A browser tool that finds and masks emails and phone numbers before a support ticket becomes an AI prompt.",
     oneLiner:
       "Paste in some text and it highlights the personal information, then blacks it out with one click.",
     problem:
@@ -166,6 +202,12 @@ const projects = [
     cover: s3Tester,
     url: "https://github.com/iamtoyosee/s3_tester",
     github: "https://github.com/iamtoyosee/s3_tester",
+    name: "S3 Tester",
+    category: "Cloud",
+    type: "Command line",
+    wash: "#e7dbbf",
+    pitch:
+      "A review of S3 bucket permissions that brings potentially public data to the surface.",
     oneLiner:
       "It checks an AWS account for storage buckets that are accidentally open to the internet.",
     problem:
@@ -197,6 +239,12 @@ const projects = [
     cover: vulnScanner,
     url: "https://github.com/iamtoyosee/VulnScannerFrontend",
     github: "https://github.com/iamtoyosee/VulnScannerFrontend",
+    name: "Vuln Scanner",
+    category: "Cloud",
+    type: "Dashboard",
+    wash: "#ccdae9",
+    pitch:
+      "A dashboard for comparing EC2 instances, security group rules and network exposure in one place.",
     oneLiner:
       "One dashboard that shows how exposed your AWS servers are.",
     problem:
@@ -226,6 +274,13 @@ const projects = [
     cover: rejuvenate,
     url: "https://rejuvenate.neuroverselab.com",
     github: "https://github.com/iamtoyosee/rejuvenate",
+    name: "Rejuvenate",
+    category: "Web",
+    type: "Storefront",
+    wash: "#edc7c8",
+    pitch:
+      "A skincare storefront where shoppers can search the collection, save a favorite and come back to it.",
+    urlLabel: "Visit site",
     oneLiner: "An online store for a skincare brand.",
     problem:
       "A small skincare brand needed a place to sell online where customers can find products quickly and come back to them later.",
@@ -254,7 +309,12 @@ const projects = [
     cover: dnsAnalyzer,
     url: "https://github.com/iamtoyosee/DNS-Analyzer/tree/main",
     github: "https://github.com/iamtoyosee/DNS-Analyzer/tree/main",
-    tool: true,
+    name: "Advanced DNS Analyzer",
+    category: "Cloud",
+    type: "Command line",
+    wash: "#c8dfd0",
+    pitch:
+      "A command-line tool that pairs domain records with a plain-language explanation of the setup.",
     oneLiner:
       "It looks up a domain's DNS records and has AI explain what they say about its setup.",
     problem:
@@ -284,7 +344,12 @@ const projects = [
     cover: blackSniffer,
     url: "https://github.com/iamtoyosee/Sniffer",
     github: "https://github.com/iamtoyosee/Sniffer",
-    tool: true,
+    name: "Sniffer",
+    category: "Security",
+    type: "Command line",
+    wash: "#e2d4ed",
+    pitch:
+      "A Rust utility for checking which ports are open on a machine you have permission to test.",
     oneLiner: "It checks which doors (ports) are open on a computer you're allowed to test.",
     problem:
       "Every service a computer runs listens on a numbered port. An open port nobody knew about is a way in for an attacker, so security teams check which ports are open.",
@@ -313,7 +378,12 @@ const projects = [
     cover: insideOut,
     url: "https://github.com/iamtoyosee/Inside_Out",
     github: "https://github.com/iamtoyosee/Inside_Out",
-    tool: true,
+    name: "Inside Out",
+    category: "Tools",
+    type: "Command line",
+    wash: "#efd6bd",
+    pitch:
+      "A pocket converter for switching between text, hexadecimal, decimal and binary in the terminal.",
     oneLiner: "It converts data between hex, text, decimal and binary from the command line.",
     problem:
       "Security work is full of data in hex (memory dumps, packet captures, encoded payloads). Converting it by hand or in a browser tab is slow.",
