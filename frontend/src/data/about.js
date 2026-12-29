@@ -34,9 +34,17 @@ const chapters = [
     caption: "Black Hat USA 2024",
     position: "center",
     paragraphs: [
-      "I know I understand something when I can help someone else get it. I tutored 10 to 15 students a week in math at Navarro College, and this fall I taught Python at the University of North Texas.",
+      "I know I understand something when I can help someone else get it. I spent over a year teaching Algebra, Calculus and Statistics at Navarro College, with 10 to 15 students a week. Then came Python at the University of North Texas, where I helped students in the lab hunt down the bugs in their code.",
       "I also started a Google Developer Student Club at Navarro, and it grew to more than 150 members.",
     ],
+    subjects: [
+      { name: "Algebra", sign: "x + 3 = 7", simply: "Finding the missing number.", color: "bg-accent text-white" },
+      { name: "Calculus", sign: "\u222b dx", simply: "How fast things change, and what it all adds up to.", color: "bg-orange-400 text-zinc-900" },
+      { name: "Statistics", sign: "\u03bc \u00b1 \u03c3", simply: "Making a good guess, and knowing how sure to be.", color: "bg-yellow-400 text-zinc-900" },
+      { name: "Python", sign: ">>> run()", simply: "Telling a computer what to do, one clear step at a time.", color: "bg-[#2E1065] text-white" },
+    ],
+    closing:
+      "I love to break complex technical concepts into simple ones that are easy to understand. That now helps me communicate excellently with technical and non-technical people, across any domain.",
   },
 ];
 

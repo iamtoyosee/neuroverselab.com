@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { FaGithub, FaLinkedinIn, FaXTwitter, FaYoutube } from "react-icons/fa6";
 import Navbar from "../Navbar/navabar";
 import Footer from "../Footer/Footer";
@@ -30,8 +30,51 @@ const VerbLink = ({ to, children }) => (
   </a>
 );
 
+// Cards that turn a subject into one plain sentence when pressed
+const Subjects = ({ subjects }) => {
+  const [open, setOpen] = useState([]);
+  const toggle = (name) =>
+    setOpen(open.includes(name) ? open.filter((n) => n !== name) : [...open, name]);
+
+  return (
+    <div>
+      <p className="text-base font-medium text-zinc-600 mb-3">
+        Tap a subject to see it made simple.
+      </p>
+      <div className="grid grid-cols-2 gap-3">
+        {subjects.map(({ name, sign, simply, color }) => {
+          const isOpen = open.includes(name);
+          return (
+            <button
+              key={name}
+              type="button"
+              aria-expanded={isOpen}
+              onClick={() => toggle(name)}
+              className={`h-[172px] sm:h-[148px] rounded-2xl p-4 sm:p-5 text-left flex flex-col justify-between transition motion-safe:hover:-translate-y-1 motion-safe:hover:-rotate-1 ${color}`}
+            >
+              <span className="flex items-center justify-between w-full text-base font-semibold">
+                {name}
+                <span aria-hidden="true" className={`text-xl leading-none transition ${isOpen ? "rotate-45" : ""}`}>
+                  +
+                </span>
+              </span>
+              {isOpen ? (
+                <span className="text-base leading-snug">{simply}</span>
+              ) : (
+                <span aria-hidden="true" className="font-display font-semibold text-[26px] sm:text-[32px] leading-none whitespace-nowrap">
+                  {sign}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
 const Chapter = ({ chapter, flip }) => {
-  const { id, verb, photo, caption, position, paragraphs, dark } = chapter;
+  const { id, verb, photo, caption, position, paragraphs, subjects, closing, dark } = chapter;
 
   return (
     <section
@@ -67,6 +110,8 @@ const Chapter = ({ chapter, flip }) => {
             {paragraphs.map((text) => (
               <p key={text}>{text}</p>
             ))}
+            {subjects && <Subjects subjects={subjects} />}
+            {closing && <p className="font-medium text-zinc-900">{closing}</p>}
           </div>
         </Reveal>
       </div>
