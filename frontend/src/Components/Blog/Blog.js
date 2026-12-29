@@ -115,20 +115,6 @@ const Stories = () => {
   );
 };
 
-const Credit = ({ credit }) => (
-  <span className="block mt-1">
-    Photo:{" "}
-    <a href={credit.url} target="_blank" rel="noopener noreferrer" className="underline">
-      {credit.title}
-    </a>{" "}
-    by {credit.author},{" "}
-    <a href={credit.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline">
-      {credit.license}
-    </a>
-    , cropped
-  </span>
-);
-
 const Series = ({ item, index }) => {
   const imageRight = index % 2 === 1;
 
@@ -148,14 +134,13 @@ const Series = ({ item, index }) => {
             style={{ objectPosition: item.position || "center 36%" }}
             className="block w-full h-[min(93vw,460px)] lg:h-[clamp(390px,40vw,540px)] object-cover"
           />
-          <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#2E1065] to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#2E1065] to-transparent" />
           <h3 className="absolute left-[6%] bottom-[6%] font-display font-semibold text-white text-[clamp(44px,5vw,70px)] leading-none tracking-[-0.03em]">
             {item.name}
           </h3>
         </div>
         <figcaption className="mt-3 text-[14px] leading-relaxed text-zinc-600">
           {item.caption}
-          {item.credit && <Credit credit={item.credit} />}
         </figcaption>
       </figure>
       <div className="min-w-0">

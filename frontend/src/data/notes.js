@@ -1,7 +1,7 @@
 import hardware from "../assets/blog-hardware.jpg";
 import netflix from "../assets/netflix-25.jpg";
 import inly from "../assets/blog-inly.jpg";
-import esp32 from "../assets/blog-esp32.jpg";
+import esp32 from "../assets/blog-esp32-board.jpg";
 import defcon from "../assets/blog-defcon.jpg";
 import becoming from "../assets/blog-becoming.jpg";
 
@@ -69,15 +69,8 @@ export const series = [
     id: "hardware",
     name: "Hardware",
     image: esp32,
-    caption: "ESP32-S3, on the bench",
-    // The license of this photo requires the credit: keep it with the picture
-    credit: {
-      title: "ESP32-S3 on paper",
-      url: "https://commons.wikimedia.org/wiki/File:ESP32-S3_on_paper.jpg",
-      author: "VectorVoyager",
-      license: "CC BY-SA 4.0",
-      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-    },
+    position: "center top",
+    caption: "My ESP32-S3 e-paper board",
     notes: [
       {
         label: "Arduino",
