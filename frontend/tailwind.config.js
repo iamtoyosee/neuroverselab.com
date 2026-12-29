@@ -21,7 +21,8 @@ module.exports = {
 
       },
       colors: {
-        accent: { DEFAULT: "#6D28D9", light: "#C4B5FD", soft: "#EDE9FE" },
+        // text: all purple text on light backgrounds. light: purple text on black.
+        accent: { DEFAULT: "#6D28D9", light: "#C4B5FD", text: "#5B3A8E", soft: "#EDE9FE" },
         cream: "#F6F4F1",
       },
     },

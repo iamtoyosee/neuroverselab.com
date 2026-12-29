@@ -24,7 +24,7 @@ const VerbLink = ({ to, children }) => (
         .getElementById(to)
         .scrollIntoView({ behavior: still ? "auto" : "smooth" });
     }}
-    className="text-accent underline decoration-[0.06em] underline-offset-[0.12em] decoration-accent-light transition hover:decoration-accent"
+    className="text-accent-text underline decoration-[0.06em] underline-offset-[0.12em] decoration-accent-light transition hover:decoration-accent-text"
   >
     {children}
   </a>

@@ -57,7 +57,7 @@ function App() {
         <div className="max-w-[1240px] mx-auto px-6 pt-28 pb-24 flex flex-wrap gap-x-20 gap-y-12">
           <Reveal className="flex-[1_1_340px]">
             <h2 className="font-display font-semibold text-[clamp(34px,4vw,56px)] leading-[1.08] tracking-[-0.025em]">
-              Aminat Usman is an Innovator <span className="text-accent">+</span>{" "}
+              Aminat Usman is an Innovator <span className="text-accent-text">+</span>{" "}
               Creator.
             </h2>
           </Reveal>

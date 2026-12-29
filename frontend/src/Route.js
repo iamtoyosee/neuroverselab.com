@@ -8,6 +8,7 @@ import Project from "./Components/Projectpage/projects.js";
 import ProjectDetail from "./Components/ProjectDetail/projectDetail.js";
 // TODO(blog): re-enable when blog data is restored
 // import Article from "./Components/Articlespage/articles.js";
+import Blog from "./Components/Blog/Blog.js";
 import Pics from "./Components/PicturePage/picspage.js";
 // TODO(blog): login/register/admin need the backend API. Re-enable together with the blog.
 // import Login from "./Components/Login/login.js";
@@ -29,7 +30,7 @@ const PageRoute = () => {
         <Route path="/about" exact element={<About />} />
         <Route path="/projects" exact element={<Project />} />
         <Route path="/projects/:slug" element={<ProjectDetail />} />
-        {/* TODO(blog): <Route path="/blog" exact element={<Article />} /> */}
+        <Route path="/blog" element={<Blog />} />
         <Route path="/pictures" exact element={<Pics/>} />
       </Routes>
     </Router>
