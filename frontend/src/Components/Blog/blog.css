@@ -1,0 +1,40 @@
+/* The three stories at the top of the blog. On large screens they share one
+   sticky frame and change as you scroll. On phones, on short screens and when
+   animations are turned off, they are simply stacked. */
+.story {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 40px 0;
+}
+.story + .story { border-top: 1px solid #d4d4d8; }
+.story-image { order: -1; width: 100%; aspect-ratio: 1.6; object-fit: cover; }
+.stories-bar { display: none; }
+
+@media (min-width: 900px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  .stories { height: 260vh; }
+  .stories-stage {
+    position: sticky;
+    top: 76px;
+    height: calc(100vh - 76px);
+    display: grid;
+    grid-template-rows: 1fr auto;
+  }
+  .stories-frames { display: grid; align-items: center; }
+  .story {
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-columns: 45fr 51fr;
+    gap: 4%;
+    align-items: center;
+    padding: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 0.36s, transform 0.46s, visibility 0s 0.36s;
+  }
+  .story + .story { border: 0; }
+  .story.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .story-image { order: 0; aspect-ratio: auto; height: min(54vh, 36vw, 470px); }
+  .stories-bar { display: block; }
+}

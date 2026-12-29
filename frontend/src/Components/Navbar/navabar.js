@@ -68,7 +68,6 @@ const Navbar = () => {
               >
                 Youtube
               </li>
-              {/* TODO(blog): hidden until blog is back
               <li
                 className="py-4 px-5 cursor-pointer"
                 onClick={() => {
@@ -77,7 +76,7 @@ const Navbar = () => {
                 }}
               >
                 Blog
-              </li> */}
+              </li>
               {token ? (
                 <li
                   className="py-4 px-5 text-white cursor-pointer"
@@ -161,7 +160,6 @@ const Navbar = () => {
                   Projects
                 </NavLink>
               </li>
-              {/* TODO(blog): hidden until blog is back
               <li>
                 <NavLink
                   to="/blog"
@@ -173,7 +171,7 @@ const Navbar = () => {
                 >
                   Blog
                 </NavLink>
-              </li> */}
+              </li>
               {token ? (
                 <li>
                   <NavLink
