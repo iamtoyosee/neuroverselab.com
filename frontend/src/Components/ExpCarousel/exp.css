@@ -14,3 +14,26 @@
   border-radius: 999px;
   background: #0a0a0a;
 }
+
+/* Keep the dots on one line on phones */
+@media (max-width: 480px) {
+  .experience-swiper .swiper-pagination-bullet {
+    margin: 0 3px !important;
+  }
+}
+
+/* --tall is the width of a tall photo; a wide one is 5/3 of it, which makes
+   both the same height. On phones a wide photo fills the screen width. */
+.experience-swiper { --tall: 86%; }
+.experience-swiper .photo-tall { width: var(--tall); }
+.experience-swiper .photo-wide { width: 100%; }
+@media (min-width: 640px) {
+  .experience-swiper { --tall: calc((100% - 24px) / 1.7); }
+  .experience-swiper .photo-wide { width: calc(var(--tall) * 5 / 3); }
+}
+@media (min-width: 768px) {
+  .experience-swiper { --tall: calc((100% - 24px) / 2); }
+}
+@media (min-width: 1024px) {
+  .experience-swiper { --tall: calc((100% - 48px) / 3); }
+}

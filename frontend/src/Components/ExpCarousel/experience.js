@@ -4,6 +4,9 @@ import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
+import Netflix25 from "../../assets/netflix-25.jpg";
+import NetflixInterns from "../../assets/netflix-interns.jpg";
+import UntMural from "../../assets/unt-mural.jpg";
 import Exp1 from "../../assets/googleio.jpeg";
 import Exp2 from "../../assets/reinvent.PNG";
 import Exp3 from "../../assets/exp1.jpeg";
@@ -29,7 +32,12 @@ import Reveal from "../Reveal/Reveal";
 import JobCarousel from "../JobCarousel/JobCarousel";
 import './exp.css'; // Assuming you save the custom styles in this file
 
+// Photos are cropped to a tall frame. `wide: true` shows a landscape photo
+// in full, in a wider frame of the same height.
 const images = [
+  { src: Netflix25, caption: "Netflix 2026" },
+  { src: NetflixInterns, caption: "Netflix interns 2026", wide: true },
+  { src: UntMural, caption: "University of North Texas", wide: true },
   { src: Exp4, alt: "Black Hat USA 2024", caption: "Black Hat USA 2024" },
   { src: Exp5, alt: "Defcon Uncancelled 2024", caption: "Defcon Engage 2024" },
   { src: Exp1, alt: "Google I/O 2024", caption: "Google I/O 2024 Shoreline CA" },
@@ -86,12 +94,7 @@ const ExperienceGallery = () => {
           <Swiper
             className="experience-swiper"
             spaceBetween={24}
-            slidesPerView={1.15}
-            breakpoints={{
-              640: { slidesPerView: 1.6 },
-              768: { slidesPerView: 2 },
-              1024: { slidesPerView: 3 },
-            }}
+            slidesPerView="auto"
             pagination={{ clickable: true }}
             navigation={{
               prevEl: prevRef.current,
@@ -111,11 +114,13 @@ const ExperienceGallery = () => {
             }}
           >
             {images.map((image, index) => (
-              <SwiperSlide key={index}>
+              <SwiperSlide key={index} className={image.wide ? "photo-wide" : "photo-tall"}>
                 <figure className="m-0 flex flex-col gap-3.5">
                   <img
                     src={image.src}
-                    className="w-full aspect-[4/5] object-cover object-center rounded-2xl"
+                    className={`w-full object-cover rounded-2xl ${
+                      image.wide ? "aspect-[4/3]" : "aspect-[4/5]"
+                    }`}
                     alt={image.caption}
                     loading="lazy"
                   />
