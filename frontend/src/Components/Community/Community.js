@@ -37,7 +37,7 @@ const Community = () => {
 
   return (
     <section id="community">
-      <div className="max-w-[1240px] mx-auto px-6 pt-24 pb-6">
+      <div className="max-w-[1240px] mx-auto px-6 pt-6 pb-24">
         <Reveal className="flex flex-wrap items-end justify-between gap-6 mb-12">
           <SectionHeader
             eyebrow="COMMUNITY"

@@ -101,9 +101,6 @@ function App() {
       {/* Experience photo carousel */}
       <ExperienceGallery />
 
-      {/* Community logos */}
-      <Community />
-
       {/* Blog section   */}
       {/* TODO(blog): hidden until blog data is restored
 <div className="max-w-[90%]  2xl:max-w-[70%] mx-auto mb-20">
@@ -155,6 +152,9 @@ function App() {
           </div>
         </div>
       </section>
+
+      {/* Community logos */}
+      <Community />
 
       {/* Videos */}
       <section className="bg-cream">
