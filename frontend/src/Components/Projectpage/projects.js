@@ -1,120 +1,187 @@
-import React, { useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import React, { useEffect } from "react";
+import { Link } from "react-router-dom";
 import Navbar from "../Navbar/navabar";
-import projectList from "../../data/projects";
+import Footer from "../Footer/Footer";
+import Reveal from "../Reveal/Reveal";
+import projects from "../../data/projects";
 
+// The page follows the order in src/data/projects.js: the first project is the
+// big one, those marked `tool` go in the last section, the rest get a color card.
+const [featured, ...others] = projects;
+const cards = others.filter((project) => !project.tool);
+const tools = others.filter((project) => project.tool);
+
+const LIGHT = { text: "text-zinc-900", button: "bg-zinc-900 text-white hover:bg-white hover:text-zinc-900" };
+const DARK = { text: "text-white", button: "bg-white text-zinc-900 hover:bg-yellow-400" };
+const ON_WHITE = { button: "bg-zinc-900 text-white hover:bg-accent" };
+const colors = [
+  { ...LIGHT, background: "bg-yellow-400" },
+  { ...LIGHT, background: "bg-accent-light" },
+  { ...DARK, background: "bg-[#2E1065]" },
+  { ...LIGHT, background: "bg-orange-400" },
+];
+// Two cards sit side by side, so this order keeps neighbours different
+const colorOrder = [0, 1, 2, 3, 1, 0];
+
+const Links = ({ project, color }) => {
+  const hasSite = project.url !== project.github;
+
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-3">
+      <Link
+        to={`/projects/${project.slug}`}
+        aria-label={`How ${project.title} works`}
+        className={`inline-flex items-center min-h-[48px] px-5 sm:px-6 whitespace-nowrap rounded-full font-semibold text-base transition ${color.button}`}
+      >
+        How it works
+      </Link>
+      {hasSite && (
+        <a
+          href={project.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Visit ${project.title}`}
+          className="inline-flex items-center min-h-[44px] whitespace-nowrap font-semibold text-base underline underline-offset-4 decoration-2 hover:no-underline"
+        >
+          Visit
+        </a>
+      )}
+      <a
+        href={project.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${project.title} on GitHub`}
+        className="inline-flex items-center min-h-[44px] whitespace-nowrap font-semibold text-base underline underline-offset-4 decoration-2 hover:no-underline"
+      >
+        GitHub
+      </a>
+    </div>
+  );
+};
+
+const Featured = ({ project }) => (
+  <article className="group overflow-hidden rounded-[32px] bg-[#2E1065] text-white grid lg:grid-cols-[1fr_1.25fr]">
+    <div className="p-6 sm:p-10 lg:p-14 flex flex-col justify-center">
+      <h2 className="font-display font-semibold text-[clamp(34px,4vw,54px)] leading-[1.05] tracking-[-0.02em]">
+        {project.title}
+      </h2>
+      <p className="mt-5 mb-8 text-[19px] leading-[1.6] text-violet-100">
+        {project.oneLiner}
+      </p>
+      <Links project={project} color={DARK} />
+    </div>
+    <Link
+      to={`/projects/${project.slug}`}
+      tabIndex={-1}
+      aria-hidden="true"
+      className="block pl-6 sm:pl-10 lg:pl-0 lg:pt-14"
+    >
+      <img
+        src={project.cover}
+        alt=""
+        className="w-full h-[240px] sm:h-[380px] lg:h-full lg:min-h-[480px] object-cover object-left-top rounded-tl-2xl transition duration-500 motion-safe:group-hover:-translate-x-2 motion-safe:group-hover:-translate-y-2"
+      />
+    </Link>
+  </article>
+);
+
+const ColorCard = ({ project, color }) => (
+  <article
+    className={`group h-full overflow-hidden rounded-[32px] flex flex-col ${color.background} ${color.text}`}
+  >
+    <div className="p-6 sm:p-10 pb-8 flex-1">
+      <h2 className="font-display font-semibold text-[clamp(28px,3vw,40px)] leading-[1.1] tracking-[-0.02em]">
+        {project.title}
+      </h2>
+      <p className="mt-4 mb-7 text-[18px] leading-[1.6]">{project.oneLiner}</p>
+      <Links project={project} color={color} />
+    </div>
+    <Link
+      to={`/projects/${project.slug}`}
+      tabIndex={-1}
+      aria-hidden="true"
+      className="block px-6 sm:px-10"
+    >
+      <img
+        src={project.cover}
+        alt=""
+        loading="lazy"
+        className="w-full aspect-[16/10] object-cover object-left-top rounded-t-2xl transition duration-500 translate-y-3 motion-safe:group-hover:translate-y-0"
+      />
+    </Link>
+  </article>
+);
+
+const ToolCard = ({ project }) => (
+  <article className="h-full rounded-3xl bg-white p-4 pb-7 flex flex-col">
+    <img
+      src={project.cover}
+      alt=""
+      loading="lazy"
+      className="w-full aspect-[16/10] object-cover object-left-top rounded-2xl"
+    />
+    <div className="px-3 pt-6 flex flex-col flex-1">
+      <h3 className="font-display font-semibold text-[25px] leading-tight">
+        {project.title}
+      </h3>
+      <p className="mt-2 mb-6 text-base leading-relaxed text-zinc-700">
+        {project.oneLiner}
+      </p>
+      <div className="mt-auto">
+        <Links project={project} color={ON_WHITE} />
+      </div>
+    </div>
+  </article>
+);
 
 const Project = () => {
-  const productRef = useRef(null);
-  const navigate = useNavigate();
-  const [posts, setPosts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
   useEffect(() => {
     window.scrollTo(0, 0);
-    // Projects now come from src/data/projects.js instead of the API.
-    // TODO(blog): the original API fetch is kept below for when the backend returns.
-    setPosts(projectList);
-    setLoading(false);
-    /*
-    const fetchPosts = async () => {
-      try {
-        const response = await fetch("https://api.neuroverselab.com/post");
-
-        if (!response.ok) {
-          throw new Error("Network response was not ok");
-        }
-
-        const data = await response.json();
-        const filteredBlogs = data.data.filter((item) =>
-          item.tags.includes("project")
-        );
-        console.log(data.data)
-        setPosts(filteredBlogs);
-
-        setLoading(false);
-      } catch (error) {
-        setError("An error occurred while fetching posts");
-        setLoading(false);
-      }
-    };
-
-    fetchPosts();
-    */
   }, []);
-;
+
   return (
-    <div>
-      <Navbar className="" />
-      <div className="mt-28  mb-5 md:mb-10 lg:mt-40 lg:mb-24">
-        <h1 className="font-bignote text-[40px] lg:text-[60px] font-bold text-center">
-          {" "}
-          Creativity at its peak !
-        </h1>
-      </div>
-      <div className="max-w-[90%]  2xl:max-w-[70%] mx-auto mb-20">
-        <div ref={productRef} class="  duration-700 ease-in mb-10">
-          {posts.map((item, index) => {
-            return (
-              <div key={index} className="border-y lg:grid grid-cols-2 gap-12  py-10 md:py-20">
-                <Link to={`/projects/${item.slug}`}>
-                {item.cover ? (
-                  <img
-                    src={item.cover}
-                    alt={item.title}
-                    className="h-[330px] w-full lg:max-w-lg object-cover cursor-pointer object-top hover:opacity-90 transition"
-                  />
-                ) : (
-                  // No screenshot yet: purple panel with the project name
-                  <div className="h-[330px] w-full lg:max-w-lg bg-accent-soft flex items-center justify-center">
-                    <span className="font-display font-bold text-3xl text-accent">{item.title}</span>
-                  </div>
-                )}
-                </Link>
-                <div className=" top-[50%] w-full lg:min-h-[330px]">
-                  <div
-                    className="lg:h-[70%]"
-                    // onClick={() => navigate(item.url)}
-                    // className="font-smalltech hover:font-bigtech text-lg  hover:border-[#d6a419] text-gray my-6 min-w-[200px] border sm:border-2 p-2 2xl:p-4 hover:bg-white  duration-300 ease-in w-[50%] mx-auto"
-                  >
-                    <Link to={`/projects/${item.slug}`}>
-                      <h1 className="mt-10 lg:mt-0 text-xl lg:text-2xl mb-4 font-bignote text-left hover:text-accent transition">
-                        {item.title}
-                      </h1>
-                    </Link>
+    <div className="font-body text-zinc-900 bg-white">
+      <Navbar />
 
-                    <p className="font-smalltech text-[18px] lg:text-[20px]  ">
-                  {item.summary}
-                              </p>
-                    <Link
-                      to={`/projects/${item.slug}`}
-                      className="inline-block mt-4 font-body font-semibold text-[16px] text-accent hover:underline"
-                    >
-                      What is this? Read the quick breakdown →
-                    </Link>
-                  </div>
-                  
-                  <div className=" grid grid-cols-2 gap-5 lg:gap-20 lg:max-w-[80%] py-10">
-                    <button
-                      className="font-smalltech text-[18px] text-gray py-2 lg:py-4 border border-black  hover:bg-black hover:text-white duration-300 ease-in  "
-                      onClick={() => window.open(item.url, "_blank")}
-                    >
-                      View Project
-                    </button>
-                    <button className="font-smalltech text-[18px] text-gray py-2  lg:py-4  border border-black  hover:bg-black hover:text-white  duration-300 ease-in  "
-                      onClick={() => window.open(item.github, "_blank")}
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-32 lg:pt-40 pb-20 lg:pb-28">
+        <header className="px-2 sm:px-0 mb-12 lg:mb-16">
+          <h1 className="font-display font-semibold text-[clamp(48px,8.4vw,120px)] leading-[0.98] tracking-[-0.04em]">
+            Projects
+          </h1>
+        </header>
 
-                    >
-                      View on Github
-                    </button>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+        <Reveal>
+          <Featured project={featured} />
+        </Reveal>
+
+        <div className="mt-5 sm:mt-6 grid gap-5 sm:gap-6 lg:grid-cols-2">
+          {cards.map((project, i) => (
+            <Reveal key={project.slug} delay={(i % 2) * 100} className="h-full">
+              <ColorCard
+                project={project}
+                color={colors[colorOrder[i % colorOrder.length]]}
+              />
+            </Reveal>
+          ))}
         </div>
       </div>
+
+      <section className="bg-cream">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-20 lg:py-28">
+          <h2 className="px-2 sm:px-0 mb-10 font-display font-semibold text-[clamp(34px,5vw,64px)] leading-[1.05] tracking-[-0.03em]">
+            Small tools for the command line
+          </h2>
+          <div className="grid gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {tools.map((project, i) => (
+              <Reveal key={project.slug} delay={i * 100} className="h-full">
+                <ToolCard project={project} />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Footer />
     </div>
   );
 };

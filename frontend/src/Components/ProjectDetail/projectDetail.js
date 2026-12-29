@@ -53,11 +53,6 @@ const ProjectDetail = () => {
         <p className="font-body text-xl lg:text-2xl leading-snug text-zinc-700 mt-5">
           {project.oneLiner}
         </p>
-        {project.status && (
-          <p className="inline-block font-body text-sm font-medium text-accent bg-accent-soft rounded-full px-4 py-1.5 mt-6">
-            {project.status}
-          </p>
-        )}
 
         {project.cover ? (
           <img

@@ -10,7 +10,7 @@
 //   url       – where "View Project" goes (live demo, or the repo if there isn't one)
 //   github    – where "View on Github" goes
 //   cover can be null: the card shows a purple title panel instead
-//   status    – one short line: is it live, in progress, etc.
+//   tool      – true puts it with the command-line tools on /projects
 //
 //   The breakdown page (/projects/<slug>) explains the project in plain words:
 //   oneLiner  – the whole idea in one sentence
@@ -34,11 +34,10 @@ const projects = [
     slug: "dendrite",
     title: "Dendrite: Agentic Offensive Security",
     summary:
-      "An AI-orchestrated penetration testing platform. LLM agents plan the attack, deterministic security tools carry it out, a Safety Judge keeps every action in scope, and a Validator reproduces each exploit before it becomes a finding. In active development.",
+      "An AI-orchestrated penetration testing platform. LLM agents plan the attack, deterministic security tools carry it out, a Safety Judge keeps every action in scope, and a Validator reproduces each exploit before it becomes a finding.",
     cover: dendrite,
     url: "https://pentest.neuroverselab.com",
     github: "https://github.com/iamtoyosee/Agentic-Pentest",
-    status: "Front end complete on realistic sample data. Backend orchestration in progress.",
     oneLiner:
       "A team of AI agents that tests a company's systems the way a real attacker would, safely, and only reports the problems it can prove.",
     problem:
@@ -72,7 +71,6 @@ const projects = [
     cover: validateFindings,
     url: "https://agentic-validation-view.onrender.com",
     github: "https://github.com/iamtoyosee/Validate-Security-Findings",
-    status: "Live demo available. The exploitability step is designed and coming next.",
     oneLiner:
       "It takes a long, noisy list of security warnings and narrows it down to the few that actually matter.",
     problem:
@@ -90,10 +88,6 @@ const projects = [
         title: "Check if anyone can reach it",
         text: "The tool maps which functions call which, then works backward from each bug to see if a real entry point (like a web route) can get to it. If it can't tell for sure, it says \"unknown\" instead of guessing.",
       },
-      {
-        title: "Judge exploitability (next)",
-        text: "The planned step: an AI agent reads the code along the path and decides whether an attacker could actually control the dangerous input.",
-      },
     ],
     why: "Engineers look at the handful of findings that are real and reachable instead of a thousand rows, so real bugs get fixed faster and people trust the scanner again.",
     stack: ["Python", "FastAPI", "Semgrep", "React", "TypeScript", "Vite", "pytest"],
@@ -106,7 +100,6 @@ const projects = [
     cover: trailAnalyzer,
     url: "https://iamtoyosee.github.io/TrailAnalyzer/",
     github: "https://github.com/iamtoyosee/TrailAnalyzer",
-    status: "Web report viewer live with sample data. The CloudTrail analyzer backend is in progress.",
     oneLiner:
       "When something changes in an AWS account, it tells you whether a person did it or an AI agent working for them.",
     problem:
@@ -140,7 +133,6 @@ const projects = [
     cover: piiDetector,
     url: "https://github.com/iamtoyosee/PII-Detector",
     github: "https://github.com/iamtoyosee/PII-Detector",
-    status: "Working app with email and phone detectors. More types are on the roadmap.",
     oneLiner:
       "Paste in some text and it highlights the personal information, then blacks it out with one click.",
     problem:
@@ -170,11 +162,10 @@ const projects = [
     slug: "s3-tester",
     title: "S3 Tester",
     summary:
-      "An AWS S3 pentesting tool that scans an account for misconfigured buckets, flagging the ones that are publicly accessible or have weak permissions. In active development.",
+      "An AWS S3 pentesting tool that scans an account for misconfigured buckets, flagging the ones that are publicly accessible or have weak permissions.",
     cover: s3Tester,
     url: "https://github.com/iamtoyosee/s3_tester",
     github: "https://github.com/iamtoyosee/s3_tester",
-    status: "In active development.",
     oneLiner:
       "It checks an AWS account for storage buckets that are accidentally open to the internet.",
     problem:
@@ -206,7 +197,6 @@ const projects = [
     cover: vulnScanner,
     url: "https://github.com/iamtoyosee/VulnScannerFrontend",
     github: "https://github.com/iamtoyosee/VulnScannerFrontend",
-    status: "Dashboard front end on GitHub.",
     oneLiner:
       "One dashboard that shows how exposed your AWS servers are.",
     problem:
@@ -236,7 +226,6 @@ const projects = [
     cover: rejuvenate,
     url: "https://rejuvenate.neuroverselab.com",
     github: "https://github.com/iamtoyosee/rejuvenate",
-    status: "Website.",
     oneLiner: "An online store for a skincare brand.",
     problem:
       "A small skincare brand needed a place to sell online where customers can find products quickly and come back to them later.",
@@ -265,7 +254,7 @@ const projects = [
     cover: dnsAnalyzer,
     url: "https://github.com/iamtoyosee/DNS-Analyzer/tree/main",
     github: "https://github.com/iamtoyosee/DNS-Analyzer/tree/main",
-    status: "Command-line tool.",
+    tool: true,
     oneLiner:
       "It looks up a domain's DNS records and has AI explain what they say about its setup.",
     problem:
@@ -295,7 +284,7 @@ const projects = [
     cover: blackSniffer,
     url: "https://github.com/iamtoyosee/Sniffer",
     github: "https://github.com/iamtoyosee/Sniffer",
-    status: "Command-line tool.",
+    tool: true,
     oneLiner: "It checks which doors (ports) are open on a computer you're allowed to test.",
     problem:
       "Every service a computer runs listens on a numbered port. An open port nobody knew about is a way in for an attacker, so security teams check which ports are open.",
@@ -324,7 +313,7 @@ const projects = [
     cover: insideOut,
     url: "https://github.com/iamtoyosee/Inside_Out",
     github: "https://github.com/iamtoyosee/Inside_Out",
-    status: "Command-line tool.",
+    tool: true,
     oneLiner: "It converts data between hex, text, decimal and binary from the command line.",
     problem:
       "Security work is full of data in hex (memory dumps, packet captures, encoded payloads). Converting it by hand or in a browser tab is slow.",
