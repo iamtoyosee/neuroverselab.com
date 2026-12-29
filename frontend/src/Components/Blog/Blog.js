@@ -5,7 +5,7 @@ import { stories, series } from "../../data/notes";
 import "./blog.css";
 
 const number = (i) => `0${i + 1}`;
-const label = "font-semibold text-[13px] uppercase tracking-[0.1em] text-accent";
+const label = "font-semibold text-[13px] uppercase tracking-[0.1em] text-accent-text";
 const jumpLink = `${label} inline-flex items-center min-h-[44px] underline underline-offset-8 decoration-1 hover:text-zinc-900 transition`;
 
 const scrollBehavior = () =>
@@ -66,7 +66,7 @@ const Stories = () => {
                   Featured {number(i)} / {number(stories.length - 1)}
                 </p>
                 <h2 className="mt-4 mb-5 font-display font-semibold text-[clamp(36px,4.8vw,66px)] leading-[1.04] tracking-[-0.03em]">
-                  {story.title} <span className="text-accent">{story.accent}</span>
+                  {story.title} <span className="text-accent-text">{story.accent}</span>
                 </h2>
                 <p className="max-w-[46ch] text-[18px] lg:text-[19px] leading-[1.6] text-zinc-700">
                   {story.text}
@@ -100,11 +100,11 @@ const Stories = () => {
                 aria-current={i === current ? "true" : undefined}
                 className={`flex gap-3 pt-3 min-h-[44px] border-t-2 text-left text-[17px] transition ${
                   i === current
-                    ? "border-accent text-zinc-900"
+                    ? "border-accent-text text-zinc-900"
                     : "border-zinc-300 text-zinc-600 hover:border-zinc-500"
                 }`}
               >
-                <span className="font-semibold text-accent">{number(i)}</span>
+                <span className="font-semibold text-accent-text">{number(i)}</span>
                 {story.short}
               </button>
             ))}
@@ -164,7 +164,7 @@ const Series = ({ item, index }) => {
             key={note.title}
             className="grid grid-cols-[36px_1fr] lg:grid-cols-[48px_1fr] gap-2 py-7 border-b border-zinc-300 first:pt-0 last:border-0 last:pb-0"
           >
-            <span className="font-display text-[24px] leading-none text-accent">{number(i)}</span>
+            <span className="font-display text-[24px] leading-none text-accent-text">{number(i)}</span>
             <div>
               <p className={label}>{note.label}</p>
               <h4 className="mt-2 mb-3 font-display font-semibold text-[clamp(25px,2.4vw,34px)] leading-[1.12] tracking-[-0.02em]">
@@ -195,7 +195,7 @@ const Blog = () => {
           className="scroll-mt-[76px] pt-14 lg:pt-16 pb-8 flex flex-wrap items-baseline justify-between gap-x-10 gap-y-4"
         >
           <h2 className="font-display font-semibold text-[clamp(50px,6vw,84px)] leading-none tracking-[-0.03em]">
-            Lab <span className="text-accent">notes</span>
+            Lab <span className="text-accent-text">notes</span>
           </h2>
           <nav aria-label="Series" className="flex flex-wrap gap-x-6">
             {series.map((item) => (

@@ -4,7 +4,7 @@ import React, { useState } from "react";
 
 const Box = ({ title, children }) => (
   <div className="mt-6 p-5 rounded-2xl bg-accent-soft">
-    <p className="font-semibold text-[13px] uppercase tracking-[0.1em] text-accent">{title}</p>
+    <p className="font-semibold text-[13px] uppercase tracking-[0.1em] text-accent-text">{title}</p>
     {children}
   </div>
 );
@@ -26,7 +26,7 @@ const AuditRecord = () => {
         />
         Include a verified link to an agent run
       </label>
-      <p aria-live="polite" className="font-display font-semibold text-[20px] leading-snug text-accent">
+      <p aria-live="polite" className="font-display font-semibold text-[20px] leading-snug text-accent-text">
         {linked
           ? "Agent run identified. Who approved it is still an open question."
           : "Unknown. The account alone can't tell us."}
@@ -47,7 +47,7 @@ const Ticket = () => {
       <button
         type="button"
         onClick={() => setMasked(!masked)}
-        className="mt-1 min-h-[44px] font-semibold underline underline-offset-8 decoration-2 decoration-accent hover:text-accent transition"
+        className="mt-1 min-h-[44px] font-semibold underline underline-offset-8 decoration-2 decoration-accent-text hover:text-accent-text transition"
       >
         {masked ? "Show original" : "Mask personal details"}
       </button>

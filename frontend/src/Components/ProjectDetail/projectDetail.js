@@ -21,7 +21,7 @@ const ProjectDetail = () => {
         <Navbar />
         <div className="pt-40 pb-24 text-center font-body text-lg">
           <p className="mb-6">That project doesn't exist.</p>
-          <Link to="/projects" className="font-semibold text-accent hover:underline">
+          <Link to="/projects" className="font-semibold text-accent-text hover:underline">
             See all projects
           </Link>
         </div>
@@ -44,7 +44,7 @@ const ProjectDetail = () => {
         </Link>
 
         {/* Title and the idea in one sentence */}
-        <p className="font-body font-semibold text-[13px] tracking-[0.2em] text-accent mt-8">
+        <p className="font-body font-semibold text-[13px] tracking-[0.2em] text-accent-text mt-8">
           THE QUICK BREAKDOWN
         </p>
         <h1 className="font-display font-bold text-[38px] lg:text-[56px] leading-[1.05] mt-3">
@@ -62,7 +62,7 @@ const ProjectDetail = () => {
           />
         ) : (
           <div className="h-[260px] mt-10 rounded-3xl bg-accent-soft flex items-center justify-center px-6">
-            <span className="font-display font-bold text-4xl text-accent text-center">
+            <span className="font-display font-bold text-4xl text-accent-text text-center">
               {project.title}
             </span>
           </div>
@@ -147,7 +147,7 @@ const ProjectDetail = () => {
             className="block mt-20 bg-white border border-stone-200 rounded-3xl p-7 group transition hover:-translate-y-1"
           >
             <p className="font-body text-sm text-zinc-500">Next project</p>
-            <p className="font-display font-bold text-2xl lg:text-3xl mt-1 group-hover:text-accent transition">
+            <p className="font-display font-bold text-2xl lg:text-3xl mt-1 group-hover:text-accent-text transition">
               {next.title} →
             </p>
           </Link>

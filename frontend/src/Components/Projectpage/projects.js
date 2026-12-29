@@ -38,11 +38,11 @@ const features = [
 const filters = ["All", ...new Set(projects.map((project) => project.category))];
 
 const number = (i) => String(i + 1).padStart(2, "0");
-const label = "font-semibold text-[13px] uppercase tracking-[0.1em] text-accent";
+const label = "font-semibold text-[13px] uppercase tracking-[0.1em] text-accent-text";
 const solid =
-  "inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full bg-accent text-white font-semibold text-base transition hover:bg-black";
+  "inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full bg-black text-white font-semibold text-base transition hover:bg-accent-text";
 const underlined =
-  "inline-flex items-center min-h-[44px] font-semibold text-base underline underline-offset-8 decoration-2 decoration-accent transition hover:text-accent";
+  "inline-flex items-center min-h-[44px] font-semibold text-base underline underline-offset-8 decoration-2 decoration-accent-text transition hover:text-accent-text";
 
 const Art = ({ project, size = "" }) => (
   <div className={`project-art ${size}`} style={{ backgroundColor: project.wash }}>
@@ -85,7 +85,7 @@ const Spotlight = ({ onOpen }) => {
         <div>
           <p className={label}>Featured project: {project.name}</p>
           <h2 className="mt-4 mb-5 font-display font-semibold text-[clamp(40px,5vw,68px)] leading-[1.03] tracking-[-0.03em]">
-            {title} <span className="text-accent">{accent}</span>
+            {title} <span className="text-accent-text">{accent}</span>
           </h2>
           <p className="max-w-[44ch] text-[18px] lg:text-[19px] leading-[1.6] text-zinc-700">{text}</p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -113,11 +113,11 @@ const Spotlight = ({ onOpen }) => {
             onClick={() => setCurrent(i)}
             className={`flex flex-col sm:flex-row gap-x-3 pt-3 pb-2 min-h-[48px] border-t-2 text-left text-[15px] sm:text-[17px] leading-snug transition ${
               i === current
-                ? "border-accent text-zinc-900"
+                ? "border-accent-text text-zinc-900"
                 : "border-zinc-300 text-zinc-600 hover:border-zinc-500"
             }`}
           >
-            <span className="font-semibold text-accent">{number(i)}</span>
+            <span className="font-semibold text-accent-text">{number(i)}</span>
             {feature.project.name}
           </button>
         ))}
@@ -145,7 +145,7 @@ const Card = ({ project, list, onOpen }) => (
         <span className="text-[14px] text-zinc-600">{project.type}</span>
       </div>
       <h3
-        className={`mt-2 font-display font-semibold leading-[1.1] tracking-[-0.02em] transition group-hover:text-accent ${
+        className={`mt-2 font-display font-semibold leading-[1.1] tracking-[-0.02em] transition group-hover:text-accent-text ${
           list ? "text-[26px]" : "text-[clamp(27px,2.8vw,38px)]"
         }`}
       >
@@ -174,7 +174,7 @@ const Index = ({ onOpen }) => {
     <section className="pt-16 lg:pt-20 pb-20">
       <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
         <h2 className="font-display font-semibold text-[clamp(44px,5.2vw,72px)] leading-none tracking-[-0.03em]">
-          Project <span className="text-accent">index</span>
+          Project <span className="text-accent-text">index</span>
         </h2>
         <span aria-live="polite" className={label}>
           {shown.length} {shown.length === 1 ? "project" : "projects"}
@@ -206,7 +206,7 @@ const Index = ({ onOpen }) => {
                 aria-pressed={on}
                 onClick={() => setList(name === "List")}
                 className={`min-h-[44px] px-3 text-base underline-offset-8 transition ${
-                  on ? "font-semibold text-accent underline" : "text-zinc-600 hover:text-zinc-900"
+                  on ? "font-semibold text-accent-text underline" : "text-zinc-600 hover:text-zinc-900"
                 }`}
               >
                 {name}
@@ -284,7 +284,7 @@ const Notes = ({ project, onClose }) => {
             <p className="text-zinc-700">{project.problem}</p>
             <h3 className={heading}>Design approach</h3>
             <p className="text-zinc-700">{project.pitch}</p>
-            <p className="mt-6 text-[15px] font-medium text-accent">{project.stack.join(", ")}</p>
+            <p className="mt-6 text-[15px] font-medium text-accent-text">{project.stack.join(", ")}</p>
           </div>
         </div>
       )}
