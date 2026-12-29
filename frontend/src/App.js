@@ -17,6 +17,12 @@ import projects from "./data/projects";
 
 const videos = [
   {
+    id: "9vlYqjtTFRo",
+    title: "Founders Series: How SurePath AI Is Securing Enterprise AI Adoption",
+    description:
+      "From my Founders Series: how SurePath AI is helping companies use AI securely.",
+  },
+  {
     id: "LHsnPNAR3dc",
     title: "Google Developer Student Lead",
     description:
@@ -152,9 +158,9 @@ function App() {
           <Reveal>
             <SectionHeader eyebrow="VIDEOS" title="On my channel" className="mb-12" />
           </Reveal>
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-x-8 gap-y-12 md:grid-cols-2">
             {videos.map((video, i) => (
-              <Reveal key={video.id} delay={i * 100}>
+              <Reveal key={video.id} delay={(i % 2) * 100}>
                 <div className="flex flex-col gap-4">
                   <div className="aspect-video rounded-2xl overflow-hidden bg-black">
                     <iframe
