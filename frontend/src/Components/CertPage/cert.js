@@ -4,7 +4,7 @@ import Reveal from "../Reveal/Reveal";
 import Navbar from "../Navbar/navabar";
 import Me from "../../../src/assets/aminat.jpg";
 import { useEffect } from "react";
-import Cert1 from "../../assets/oscp.png";
+import Cert1 from "../../assets/isc2-cc.png";
 import Cert2 from "../../assets/ccnp_security.png";
 import Cert3 from "../../assets/ccna_600.png";
 import Cert4 from "../../assets/aws saa.png";
@@ -25,7 +25,7 @@ const Cert = () => {
         </Reveal>
         <Reveal delay={100}>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-10 items-center justify-items-center">
-            <img src={Cert1} alt="OSCP" className="h-[120px] md:h-[150px] w-auto object-contain blur-sm" />
+            <img src={Cert1} alt="ISC2 Certified in Cybersecurity (CC)" className="h-[120px] md:h-[150px] w-auto object-contain" />
             <img src={Cert2} alt="CCNP Security" className="h-[120px] md:h-[150px] w-auto object-contain" />
             <img src={Cert3} alt="CCNA" className="h-[120px] md:h-[150px] w-auto object-contain" />
             <img src={Cert4} alt="AWS Solutions Architect Associate" className="h-[120px] md:h-[150px] w-auto object-contain" />
